@@ -2,6 +2,8 @@
 
 A unified AI platform that combines **Conversational Data Analytics, Machine Learning, Document Intelligence (RAG), SQL Querying, and Computer Vision** into a single Streamlit application powered by **LangChain, Groq, OpenAI, and PyTorch**.
 
+> **Built on** [langchain-ai/streamlit-agent](https://github.com/langchain-ai/streamlit-agent) (Apache 2.0). The original demos are kept in `streamlit_agent/`. My additions are the unified dashboard (`app.py`), the Groq-based chat pages, the machine learning module with MLflow tracking, and the computer vision module.
+
 ---
 
 ## 📖 Overview
@@ -24,7 +26,7 @@ Built with **Streamlit**, **LangChain**, **Groq**, and **OpenAI**, the platform 
 
 * Query SQLite databases using plain English.
 * Automatically converts user questions into SQL queries.
-* Includes a sample **Chinook** database for testing.
+* Works with the sample **Chinook** database (download `Chinook.db` separately; it is not included in this repository).
 
 Example:
 
@@ -139,16 +141,17 @@ Navigation includes:
 # 📂 Project Structure
 
 ```text
-streamlit_agent/
-│
-├── app.py                        # Main Streamlit dashboard
-├── chat_pandas_df.py             # Chat with CSV & Excel
-├── chat_with_documents.py        # PDF Q&A using RAG
-├── chat_with_sql_db.py           # SQL Chat Assistant
-├── machine_learning.py           # ML Module
-├── computer_vision.py            # Computer Vision Suite
-├── Chinook.db                    # Sample SQLite Database
+.
+├── streamlit_agent/
+│   ├── app.py                    # Main Streamlit dashboard (all modules)
+│   ├── chat_pandas_df.py         # Chat with CSV & Excel
+│   ├── chat_with_documents.py    # PDF Q&A using RAG
+│   ├── chat_with_sql_db.py       # SQL Chat Assistant
+│   ├── machine_learning.py       # ML Module
+│   ├── computer_vision.py        # Computer Vision Suite
+│   └── ...                       # Original streamlit-agent demos
 ├── requirements.txt              # Dependencies
+├── LICENSE                       # Apache 2.0 (from streamlit-agent)
 └── README.md
 ```
 
@@ -159,7 +162,7 @@ streamlit_agent/
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/AI-Powered-Intelligent-Data-Vision-Analytics-Platform.git
+git clone https://github.com/parthav0312/AI-Powered-Intelligent-Data-Vision-Analytics-Platform.git
 
 cd AI-Powered-Intelligent-Data-Vision-Analytics-Platform
 ```
@@ -195,7 +198,7 @@ pip install -r requirements.txt
 ## 4. Run the Application
 
 ```bash
-streamlit run app.py
+streamlit run streamlit_agent/app.py
 ```
 
 Open your browser:
@@ -231,13 +234,8 @@ sk-xxxxxxxxxxxxxxxxxxxx
 
 # 🗃️ SQL Database
 
-The project includes a sample SQLite database:
-
-```
-Chinook.db
-```
-
-Replace this file with your own SQLite database if needed.
+The SQL page reads a SQLite file whose path you enter in the app (default `Chinook.db`).
+Download the sample Chinook database, or point it at your own SQLite database.
 
 Example Query:
 
@@ -339,7 +337,9 @@ Track:
 
 # 📜 License
 
-This project is intended for educational, research, and portfolio purposes.
+Licensed under the Apache License 2.0; see [LICENSE](LICENSE).
+
+This project is a modified version of [langchain-ai/streamlit-agent](https://github.com/langchain-ai/streamlit-agent), also licensed under Apache 2.0. Changes from the original: added the unified dashboard, Groq-based chat pages, the machine learning and computer vision modules, and MLflow tracking.
 
 ---
 
